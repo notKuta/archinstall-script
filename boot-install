@@ -64,6 +64,7 @@ function btrfs_subvolume_setup ()
 	btrfs subvolume create /mnt/@swap
 	btrfs subvolume create /mnt/@portables
 	btrfs subvolume create /mnt/@machines
+	btrfs subvolume create /mnt/@bootbackup
 
 	error_handling "BTRFS subvolume creation"
 
@@ -82,6 +83,7 @@ function btrfs_subvolume_setup ()
 	mount -o compress=zstd,subvol=/@swap --mkdir /dev/mapper/root /mnt/.swap
 	mount -o compress=zstd,subvol=/@portables --mkdir /dev/mapper/root /mnt/var/lib/portables
 	mount -o compress=zstd,subvol=/@machines --mkdir /dev/mapper/root /mnt/var/lib/machines
+	mount -o compress=zstd,subvol=/@bootbackup --mkdir /dev/mapper/root /mnt/.bootbackup
 
 	error_handling "BTRFS subvolume mounting"
 
